@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #f4f6f5;       
+  --text-main: #1a2e23;      
+  --text-muted: #6b7f76;     
+  --primary: #2f5a41;        
+  --primary-hover: #234532;
+  --card-bg: #ffffff;
+  --border-color: #e0e6e2;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.subtitle { color: var(--text-muted); font-size: 16px; }
+
+.start-btn {
+  padding: 14px 28px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-bottom: 50px;
+  font-family: 'Manrope', sans-serif;
+}
+.start-btn:hover { background-color: var(--primary-hover); }
+
+/* Строгая сетка (фиксированные колонки) */
+.layout {
+  display: grid;
+  grid-template-columns: 400px 400px; /* Фиксированная ширина для ровности */
+  gap: 40px;
+  justify-content: center;
+  align-items: start;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Карточки транзакций (всегда одинаковой высоты) */
+.card {
+  background: var(--card-bg);
+  padding: 0 20px;
+  height: 60px; /* Фиксированная высота */
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(47, 90, 65, 0.08);
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Бейджи (чтобы длинный текст не ломал верстку) */
+/* Фиксированный размер бейджей, чтобы карточки не прыгали */
+.badge {
+  padding: 0;
+  height: 26px;
+  width: 100px; /* Жесткая ширина для всех статусов */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+}
+
+.badge-FAILED { background: #fdf3f2; border-color: #f5d5d2; color: #8c3a33; }
+.badge-COMPLETED { background: #ebf5ef; border-color: #cce3d6; color: #2e5a40; }
+.badge-WAITING_FOR_CALLBACK { background: #eef2f5; border-color: #d1dbe3; color: #3a4d5c; }
+.badge-RUNNING { background: #f8faf9; border-color: #e2e8e5; color: var(--text-main); }
+
+/* Правая колонка (детали) */
+.details {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  min-height: 200px; /* Чтобы блок не прыгал, когда пустой */
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  height: 30px; /* Фиксируем высоту шапки */
+}
+
+.details-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Уменьшаем заголовок журнала */
+.journal-title {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+/* Делаем шаги аккуратными, с одинаковым шрифтом */
+.step {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  background-color: #f8faf9;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  height: 44px;
+  box-sizing: border-box;
+}
+
+.step span:first-child {
+  font-weight: 500;
+  margin-right: 15px; 
+}
+
+.step strong {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* Запрещаем перенос статуса */
+}
+
+.step-SUCCESS { background-color: #ebf5ef; border-color: #cce3d6; color: #2e5a40; }
+.step-FAILED { background-color: #fdf3f2; border-color: #f5d5d2; color: #8c3a33; }
+.step-COMPENSATED { background-color: #fcf8e3; border-color: #f2e6b3; color: #7a6b1c; }
+.step-RUNNING, .step-WAITING { background-color: #eef2f5; border-color: #d1dbe3; color: #3a4d5c; }
+/* Дополнительные статусы */
+.badge-COMPENSATING { background: #fcf8e3; border-color: #f2e6b3; color: #7a6b1c; }
+.badge-FAILED_CRITICAL { background: #8c3a33; border-color: #8c3a33; color: #ffffff; }
+.step-INTERRUPTED { background-color: #f4f4f4; border-color: #dddddd; color: #777777; }
+
+/* Сообщение об ошибке связи с сервером */
+.error {
+  margin: -30px 0 30px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #fdf3f2;
+  border: 1px solid #f5d5d2;
+  color: #8c3a33;
+  font-size: 14px;
+}
+
+/* Кнопки отправки webhook-сигнала */
+.callback-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.cb-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.cb-ok { background: var(--primary); color: #fff; }
+.cb-ok:hover { background: var(--primary-hover); }
+.cb-fail { background: #fff; color: #8c3a33; border-color: #f5d5d2; }
+.cb-fail:hover { background: #fdf3f2; }
